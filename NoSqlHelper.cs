@@ -12,6 +12,7 @@ using MongoDB.Bson;
 using MongoDB.Bson.IO;
 using MongoDB.Bson.Serialization;
 using MongoDB.Bson.Serialization.Attributes;
+using MongoDB.Bson.Serialization.Conventions;
 using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
 using Newtonsoft.Json.Linq;
@@ -2749,7 +2750,10 @@ namespace net.vieapps.Components.Repository
 
 	}
 
-	#region Newtonsoft JSON Conversions
+	#region BSON Serializers
+	/// <summary>
+	/// Serializes a JToken as a native BSON value
+	/// </summary>
 	public sealed class JTokenBsonSerializer : SerializerBase<JToken>
 	{
 		public override void Serialize(BsonSerializationContext context, BsonSerializationArgs args, JToken value)
@@ -2884,6 +2888,39 @@ namespace net.vieapps.Components.Repository
 				default:
 					return JValue.CreateNull();
 			}
+		}
+	}
+
+	/// <summary>
+	/// Serializes a CLR value marked with [AsJson] as a native BSON value
+	/// </summary>
+	public sealed class AsJsonBsonSerializer<T> : SerializerBase<T>
+	{
+		public override void Serialize(BsonSerializationContext context, BsonSerializationArgs args, T value)
+		{
+			var token = value is JToken json
+					? json
+					: value == null
+							? null
+							: JToken.FromObject(value);
+			RepositoryStarter.JTokenSerializer.Serialize(context, args, token);
+		}
+
+		public override T Deserialize(BsonDeserializationContext context, BsonDeserializationArgs args)
+		{
+			var token = RepositoryStarter.JTokenSerializer.Deserialize(context, args);
+			return token == null || token.Type == JTokenType.Null
+					? default
+					: token.ToObject<T>();
+		}
+	}
+
+	public sealed class AsJsonBsonConvention : ConventionBase, IMemberMapConvention
+	{
+		public void Apply(BsonMemberMap memberMap)
+		{
+			if (memberMap.MemberInfo.GetCustomAttributes(true).Any(attribute => attribute.GetType().FullName == typeof(AsJsonAttribute).FullName))
+				memberMap.SetSerializer((IBsonSerializer)typeof(AsJsonBsonSerializer<>).MakeGenericType(memberMap.MemberType).CreateInstance());
 		}
 	}
 	#endregion

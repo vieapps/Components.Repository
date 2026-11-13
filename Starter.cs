@@ -8,6 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using MongoDB.Bson.Serialization;
+using MongoDB.Bson.Serialization.Conventions;
 using MongoDB.Driver;
 using Newtonsoft.Json.Linq;
 using net.vieapps.Components.Utility;
@@ -17,13 +18,14 @@ namespace net.vieapps.Components.Repository
 {
 	public static class RepositoryStarter
 	{
-		static JTokenBsonSerializer JTokenSerializer { get; } = new JTokenBsonSerializer();
+		internal static JTokenBsonSerializer JTokenSerializer { get; } = new JTokenBsonSerializer();
 
 		static RepositoryStarter()
 		{
 			BsonSerializer.RegisterSerializer<JToken>(RepositoryStarter.JTokenSerializer);
 			BsonSerializer.RegisterSerializer(typeof(JObject), RepositoryStarter.JTokenSerializer);
 			BsonSerializer.RegisterSerializer(typeof(JArray), RepositoryStarter.JTokenSerializer);
+			ConventionRegistry.Register("VIEApps.AsJson", new ConventionPack { new AsJsonBsonConvention() }, type => true);
 		}
 
 		/// <summary>
