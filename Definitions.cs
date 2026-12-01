@@ -583,6 +583,34 @@ namespace net.vieapps.Components.Repository
 		/// Gets the collection of business repository entities (means business conten-types at run-time)
 		/// </summary>
 		public ConcurrentDictionary<string, IBusinessRepositoryEntity> BusinessRepositoryEntities { get; } = new ConcurrentDictionary<string, IBusinessRepositoryEntity>(StringComparer.OrdinalIgnoreCase);
+
+		/// <summary>
+		/// Gets the name of working service
+		/// </summary>
+		/// <returns></returns>
+		public string GetServiceName()
+			=> this.RepositoryDefinition?.ServiceName;
+
+		/// <summary>
+		/// Gets the name of working service object
+		/// </summary>
+		/// <param name="objectName"></param>
+		/// <param name="includePrefixAndSuffix"></param>
+		/// <returns></returns>
+		public string GetObjectName(string objectName = null, bool includePrefixAndSuffix = true)
+		{
+			var prefix = includePrefixAndSuffix ? this.ObjectNamePrefix : "";
+			var suffix = includePrefixAndSuffix ? this.ObjectNameSuffix : "";
+			return $"{(string.IsNullOrWhiteSpace(prefix) ? "" : prefix)}{(string.IsNullOrWhiteSpace(objectName) ? this.ObjectName : objectName)}{(string.IsNullOrWhiteSpace(suffix) ? "" : suffix)}";
+		}
+
+		/// <summary>
+		/// Gets the name of working service object
+		/// </summary>
+		/// <param name="includePrefixAndSuffix"></param>
+		/// <returns></returns>
+		public string GetObjectName(bool includePrefixAndSuffix)
+			=> this.GetObjectName(null, includePrefixAndSuffix);
 		#endregion
 
 		#region Register & Update settings
@@ -885,7 +913,6 @@ namespace net.vieapps.Components.Repository
 			return success;
 		}
 		#endregion
-
 	}
 
 	//  --------------------------------------------------------------------------------------------

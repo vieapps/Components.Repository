@@ -62,13 +62,13 @@ namespace net.vieapps.Components.Repository
 		/// Gets the name of the service that associates with this entity
 		/// </summary>
 		[Ignore, JsonIgnore, XmlIgnore, BsonIgnore, MessagePackIgnore]
-		public virtual string ServiceName => this.GetType().GetEntityDefinition()?.RepositoryDefinition?.ServiceName;
+		public virtual string ServiceName => this.GetServiceName();
 
 		/// <summary>
 		/// Gets the name of the service's object that associates with this entity
 		/// </summary>
 		[Ignore, JsonIgnore, XmlIgnore, BsonIgnore, MessagePackIgnore]
-		public virtual string ObjectName => this.GetType().GetEntityDefinition()?.ObjectName ?? this.GetType().GetTypeName(true);
+		public virtual string ObjectName => this.GetObjectName();
 		#endregion
 
 		#region IBusinessEntity properties
@@ -264,6 +264,30 @@ namespace net.vieapps.Components.Repository
 		/// <returns></returns>
 		public override string ToString()
 			=> this.ToString(Formatting.None);
+
+		/// <summary>
+		/// Gets the name of working service
+		/// </summary>
+		/// <returns></returns>
+		public virtual string GetServiceName()
+			=> this.GetType().GetEntityDefinition()?.GetServiceName();
+
+		/// <summary>
+		/// Gets the name of working service object
+		/// </summary>
+		/// <param name="objectName"></param>
+		/// <param name="includePrefixAndSuffix"></param>
+		/// <returns></returns>
+		public virtual string GetObjectName(string objectName = null, bool includePrefixAndSuffix = true)
+			=> this.GetType().GetEntityDefinition()?.GetObjectName(objectName, includePrefixAndSuffix) ?? this.GetType().GetTypeName(true);
+
+		/// <summary>
+		/// Gets the name of working service object
+		/// </summary>
+		/// <param name="includePrefixAndSuffix"></param>
+		/// <returns></returns>
+		public virtual string GetObjectName(bool includePrefixAndSuffix)
+			=> this.GetObjectName(null, includePrefixAndSuffix);
 		#endregion
 
 		#region On property changed
@@ -3483,8 +3507,8 @@ namespace net.vieapps.Components.Repository
 				json["RepositoryEntityID"] = this.RepositoryEntityID;
 
 			// URI
-			var serviceName = this.ServiceName?.ToLower();
-			var objectName = this.ObjectName?.ToLower();
+			var serviceName = this.GetServiceName()?.ToLower();
+			var objectName = this.GetObjectName(false)?.ToLower();
 			if (!string.IsNullOrWhiteSpace(serviceName) && !string.IsNullOrWhiteSpace(objectName) && !string.IsNullOrWhiteSpace(this.ID))
 				json["URI"] = $"{serviceName}://{objectName}/{this.ID}";
 
