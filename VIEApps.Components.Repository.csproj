@@ -54,8 +54,8 @@
 	</ItemGroup>
 
 	<ItemGroup Condition="'$(GeneratePackage)' != 'true'">
-		<PackageReference Include="VIEApps.Components.Caching" Version="10.11.2612.1" />
-		<PackageReference Include="VIEApps.Components.Security" Version="10.11.2612.1" />
+		<PackageReference Include="VIEApps.Components.Caching" Version="10.11.2612.3" />
+		<PackageReference Include="VIEApps.Components.Security" Version="10.11.2612.3" />
 	</ItemGroup>
 
 	<ItemGroup Condition="'$(GeneratePackage)' == 'true'">
