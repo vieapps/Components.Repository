@@ -6712,7 +6712,7 @@ namespace net.vieapps.Components.Repository
 					{
 						RepositoryMediator.WriteLogs($"Error occurred while running the post-create handler (async) \"{type}\" [{typeof(T)}#{@object?.GetEntityID()}]", ex);
 					}
-				}, false).ConfigureAwait(false);
+				}, true).ConfigureAwait(false);
 		#endregion
 
 		#region Call handlers of Get event
@@ -6786,7 +6786,7 @@ namespace net.vieapps.Components.Repository
 					{
 						RepositoryMediator.WriteLogs($"Error occurred while running the post-get handler (async) \"{type}\" [{typeof(T)}#{@object?.GetEntityID()}]", ex);
 					}
-				}, false).ConfigureAwait(false);
+				}, true).ConfigureAwait(false);
 		#endregion
 
 		#region Call handlers of Update event
@@ -6860,7 +6860,7 @@ namespace net.vieapps.Components.Repository
 					{
 						RepositoryMediator.WriteLogs($"Error occurred while running the post-update handler (async) \"{type}\" [{typeof(T)}#{@object?.GetEntityID()}]", ex);
 					}
-				}, false).ConfigureAwait(false);
+				}, true).ConfigureAwait(false);
 		#endregion
 
 		#region Call handlers of Delete event
@@ -6934,7 +6934,7 @@ namespace net.vieapps.Components.Repository
 					{
 						RepositoryMediator.WriteLogs($"Error occurred while running the post-delete handler (async) \"{type}\" [{typeof(T)}#{@object?.GetEntityID()}]", ex);
 					}
-				}, false).ConfigureAwait(false);
+				}, true).ConfigureAwait(false);
 		#endregion
 
 		#region JSON/XML/ExpandoObject conversions

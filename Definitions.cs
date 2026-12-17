@@ -226,7 +226,7 @@ namespace net.vieapps.Components.Repository
 				RepositoryMediator.RepositoryDefinitions.Add(type, RepositoryMediator.RepositoryDefinitions[aliasOf].Clone(cloneDef =>
 				{
 					cloneDef.IsAlias = true;
-					cloneDef.Extras = targetDef.Extras.Clone();
+					cloneDef.Extras = new Dictionary<string, object>(targetDef.Extras, targetDef.Extras.Comparer);
 				}));
 			}
 
